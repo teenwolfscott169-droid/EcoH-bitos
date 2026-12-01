@@ -1,0 +1,106 @@
+<!-- RESUMO: três caixas com o total economizado. Os valores vêm do service
+     e só somam os hábitos que já foram concluídos. -->
+<div class="resumo">
+  <div class="box">
+    <span>Água economizada</span>
+    <strong>{{ habitosService.totalLitros() }} L/mês</strong>
+  </div>
+  <div class="box">
+    <span>Energia economizada</span>
+    <strong>{{ habitosService.totalKwh() }} kWh/mês</strong>
+  </div>
+  <div class="box">
+    <span>Economia estimada</span>
+    <strong>R$ {{ habitosService.totalReais().toFixed(2) }}</strong>
+  </div>
+</div>
+
+<!-- FORMULÁRIO para cadastrar um hábito novo -->
+<div class="caixa-form">
+  <h2>Cadastrar hábito</h2>
+
+  <!-- (ngSubmit) chama adicionar() quando clica no botão ou aperta Enter -->
+  <form class="form" (ngSubmit)="adicionar()">
+    <div class="campo-grande">
+      <label for="nome">Hábito</label>
+      <!-- [(ngModel)] liga o input à variável "nome" nos dois sentidos:
+           o que a pessoa digita vai para a variável e, se a variável mudar
+           (ex: limpar depois de adicionar), o input também muda. -->
+      <input
+        id="nome"
+        name="nome"
+        type="text"
+        placeholder="Ex: Desligar a TV da tomada"
+        [(ngModel)]="nome"
+      />
+    </div>
+
+    <div class="campo">
+      <label for="tipo">Tipo</label>
+      <!-- (change) chama trocarTipo() para ajustar a quantidade padrão -->
+      <select id="tipo" name="tipo" [(ngModel)]="tipo" (change)="trocarTipo()">
+        <option value="Água">Água</option>
+        <option value="Energia">Energia</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <!-- O texto do label muda conforme o tipo escolhido -->
+      <label for="quantidade">
+        {{ tipo === 'Água' ? 'Litros/mês' : 'kWh/mês' }}
+      </label>
+      <input
+        id="quantidade"
+        name="quantidade"
+        type="number"
+        min="1"
+        [(ngModel)]="quantidade"
+      />
+    </div>
+
+    <button type="submit" class="btn-add">Adicionar</button>
+  </form>
+
+  <!-- A mensagem de erro só aparece quando a variável erro tem algum texto -->
+  @if (erro !== '') {
+    <p class="erro">{{ erro }}</p>
+  }
+</div>
+
+<!-- Título da lista (com o contador de concluídos) e os botões de filtro -->
+<div class="topo-lista">
+  <h2>Meus hábitos ({{ habitosService.totalConcluidos() }}/{{ habitosService.listar().length }})</h2>
+
+  <div class="filtros">
+    <!-- Cada botão muda a variável filtro ao clicar. O [class.ativo] destaca o botão selecionado. -->
+    <button type="button" [class.ativo]="filtro === 'todos'" (click)="filtro = 'todos'">
+      Todos
+    </button>
+    <button type="button" [class.ativo]="filtro === 'Água'" (click)="filtro = 'Água'">
+      Água
+    </button>
+    <button type="button" [class.ativo]="filtro === 'Energia'" (click)="filtro = 'Energia'">
+      Energia
+    </button>
+    <button type="button" [class.ativo]="filtro === 'concluidos'" (click)="filtro = 'concluidos'">
+      Concluídos
+    </button>
+  </div>
+</div>
+
+<!-- LISTA montada com @for: cria um cartão (app-card-habito) para cada hábito.
+     O track item.id ajuda o Angular a saber qual item é qual quando a lista muda.
+     [habito]="item" envia o hábito para o cartão (input).
+     (aoConcluir) e (aoRemover) recebem os avisos do cartão (output); o $event é o id enviado. -->
+<div class="lista">
+  @for (item of listaFiltrada(); track item.id) {
+    <app-card-habito
+      [habito]="item"
+      (aoConcluir)="concluir($event)"
+      (aoRemover)="remover($event)"
+    ></app-card-habito>
+  } @empty {
+    <!-- O @empty aparece quando não há nenhum item para mostrar -->
+    <p class="vazio">Nenhum hábito encontrado.</p>
+  }
+</div>

@@ -1,0 +1,88 @@
+<div class="topo-impacto">
+  <h2>Meu Impacto</h2>
+  <!-- routerLink leva de volta para a tela inicial sem recarregar a página -->
+  <a routerLink="/" class="btn-voltar">Voltar para a lista</a>
+</div>
+
+<!-- Quatro cartões com os totais. Todos os números vêm do service. -->
+<div class="cards-impacto">
+  <div class="card">
+    <span>Água economizada</span>
+    <strong>{{ habitosService.totalLitros() }} L/mês</strong>
+  </div>
+  <div class="card">
+    <span>Energia economizada</span>
+    <strong>{{ habitosService.totalKwh() }} kWh/mês</strong>
+  </div>
+  <div class="card">
+    <span>Economia em R$</span>
+    <strong>R$ {{ habitosService.totalReais().toFixed(2) }}</strong>
+  </div>
+  <div class="card">
+    <span>Hábitos concluídos</span>
+    <strong>{{ habitosService.totalConcluidos() }} / {{ habitosService.listar().length }}</strong>
+  </div>
+</div>
+
+<!-- META MENSAL: mostra a meta, quanto já foi atingido e a barra de progresso -->
+<div class="caixa">
+  <h3>Meta mensal: R$ {{ habitosService.metaMensal.toFixed(2) }}</h3>
+  <p class="texto-meta">
+    Você já atingiu {{ habitosService.porcentagemMeta() }}% da sua meta
+    (R$ {{ habitosService.totalReais().toFixed(2) }} economizados).
+  </p>
+
+  <div class="barra">
+    <!-- [style.width.%] ajusta a largura da parte verde de acordo com a porcentagem da meta -->
+    <div class="barra-preenchida" [style.width.%]="habitosService.porcentagemMeta()"></div>
+  </div>
+
+  <!-- Campo para o usuário mudar a meta. O [(ngModel)] liga o input à variável novaMeta. -->
+  <div class="editar-meta">
+    <label for="meta">Mudar meta (R$):</label>
+    <input id="meta" name="novaMeta" type="number" min="1" [(ngModel)]="novaMeta" />
+    <button type="button" (click)="atualizarMeta()">Salvar meta</button>
+    <!-- O aviso só aparece depois que a meta é salva -->
+    @if (aviso !== '') {
+      <span class="aviso">{{ aviso }}</span>
+    }
+  </div>
+</div>
+
+<!-- Relação do app com os Objetivos de Desenvolvimento Sustentável (ODS) da ONU:
+     água = ODS 6 (água potável e saneamento) e energia = ODS 7 (energia limpa e acessível) -->
+<div class="ods-duas-colunas">
+  <div class="caixa">
+    <h3>Água (ODS 6)</h3>
+    <p>Hábitos concluídos: {{ habitosService.contarPorTipo('Água') }}</p>
+    <p>Total economizado: {{ habitosService.totalLitros() }} L/mês</p>
+  </div>
+
+  <div class="caixa">
+    <h3>Energia (ODS 7)</h3>
+    <p>Hábitos concluídos: {{ habitosService.contarPorTipo('Energia') }}</p>
+    <p>Total economizado: {{ habitosService.totalKwh() }} kWh/mês</p>
+  </div>
+</div>
+
+<!-- Explica ao usuário de onde vêm os valores em reais (mesmos valores do calcularValor no service) -->
+<p class="nota">
+  Cálculo aproximado: R$ 0,012 por litro de água e R$ 0,85 por kWh de energia.
+</p>
+
+<!-- Lista só com os hábitos concluídos, também montada com @for -->
+<div class="caixa">
+  <h3>Hábitos concluídos</h3>
+
+  <ul class="lista-concluidos">
+    @for (item of habitosConcluidos(); track item.id) {
+      <li>
+        <span>{{ item.nome }} ({{ item.tipo }})</span>
+        <strong>R$ {{ item.valorReais.toFixed(2) }}</strong>
+      </li>
+    } @empty {
+      <!-- Mensagem quando nenhum hábito foi concluído ainda -->
+      <li>Nenhum hábito concluído ainda.</li>
+    }
+  </ul>
+</div>

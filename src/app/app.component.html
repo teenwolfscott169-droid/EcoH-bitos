@@ -1,0 +1,29 @@
+<!-- Topo do site com o nome do app e o menu de navegação -->
+<header class="topo">
+  <div class="topo-conteudo">
+    <div>
+      <h1>EcoHábitos</h1>
+      <p>Economia de Água e Energia</p>
+    </div>
+
+    <nav class="menu">
+      <!-- routerLink troca de tela sem recarregar a página.
+           O exact: true evita que o "Hábitos" fique marcado em todas as telas,
+           já que o caminho "/" está dentro de qualquer endereço. -->
+      <a routerLink="/" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: true }">
+        Hábitos
+      </a>
+      <a routerLink="/impacto" routerLinkActive="ativo">Meu Impacto</a>
+    </nav>
+  </div>
+</header>
+
+<main class="conteudo">
+  <!-- O router-outlet é o "buraco" onde o Angular coloca a tela da rota atual
+       (Início ou Meu Impacto), enquanto o topo e o rodapé continuam iguais. -->
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="rodape">
+  <p>EcoHábitos - Leonardo Dos Santos Meira e João Pedro Dos Santos Neto</p>
+</footer>

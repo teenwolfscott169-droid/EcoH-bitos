@@ -1,0 +1,74 @@
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background-color: #ffffff;
+  border: 1px solid #d5dfd5;
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.card.concluido {
+  background-color: #eaf4ea;
+  border-color: #9ec59e;
+}
+
+.tipo {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background-color: #fff3cd;
+  color: #856404;
+  margin-bottom: 6px;
+}
+
+.tipo.agua {
+  background-color: #d9edf7;
+  color: #0c5460;
+}
+
+.dados h3 {
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.card.concluido .dados h3 {
+  text-decoration: line-through;
+  color: #555;
+}
+
+.dados p {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.botoes {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-concluir {
+  background-color: #2e7d32;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.btn-remover {
+  background-color: #ffffff;
+  color: #c62828;
+  border: 1px solid #c62828;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+@media (max-width: 600px) {
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,9 @@
+# Dependências e arquivos gerados pelo Angular
+/node_modules
+/dist
+/.angular/cache
+
+# Arquivos temporários do sistema operacional e logs
+.DS_Store
+Thumbs.db
+*.log

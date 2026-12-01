@@ -1,0 +1,31 @@
+<!-- Cartão de um hábito. A classe "concluido" só é aplicada quando o hábito
+     está concluído, para mudar o visual do cartão. -->
+<div class="card" [class.concluido]="habito().concluido">
+  <div class="dados">
+    <!-- A classe "agua" muda a cor da etiqueta quando o tipo é Água -->
+    <span class="tipo" [class.agua]="habito().tipo === 'Água'">
+      {{ habito().tipo }}
+    </span>
+    <h3>{{ habito().nome }}</h3>
+    <p>
+      <!-- @if / @else: a unidade muda conforme o tipo (litros ou kWh) -->
+      @if (habito().tipo === 'Água') {
+        {{ habito().quantidade }} L/mês
+      } @else {
+        {{ habito().quantidade }} kWh/mês
+      }
+      - Economia: R$ {{ habito().valorReais.toFixed(2) }}
+    </p>
+  </div>
+
+  <div class="botoes">
+    <!-- (click) chama o método do componente, que por sua vez emite o output para o pai.
+         O texto do botão muda de acordo com o estado do hábito. -->
+    <button type="button" class="btn-concluir" (click)="concluir()">
+      {{ habito().concluido ? 'Desfazer' : 'Concluir' }}
+    </button>
+    <button type="button" class="btn-remover" (click)="remover()">
+      Remover
+    </button>
+  </div>
+</div>
